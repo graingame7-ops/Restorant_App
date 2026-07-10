@@ -1,0 +1,106 @@
+export const locationsData = {
+  "İstanbul": {
+    "Kartal": [
+      "Atalar Mahallesi",
+      "Cevizli Mahallesi",
+      "Cumhuriyet Mahallesi",
+      "Çavuşoğlu Mahallesi",
+      "Esentepe Mahallesi",
+      "Gümüşpınar Mahallesi",
+      "Hürriyet Mahallesi",
+      "Karlıktepe Mahallesi",
+      "Kordonboyu Mahallesi",
+      "Orhantepe Mahallesi",
+      "Ortadağ Mahallesi",
+      "Petrol İş Mahallesi",
+      "Soğanlık Yeni Mahallesi",
+      "Topselvi Mahallesi",
+      "Uğur Mumcu Mahallesi",
+      "Yakacık Çarşı Mahallesi",
+      "Yakacık Yeni Mahallesi",
+      "Yalı Mahallesi",
+      "Yukarı Mahallesi",
+      "Yunus Mahallesi"
+    ],
+    "Kadıköy": [
+      "Bostancı Mahallesi",
+      "Caddebostan Mahallesi",
+      "Caferağa Mahallesi",
+      "Erenköy Mahallesi",
+      "Fenerbahçe Mahallesi",
+      "Feneryolu Mahallesi",
+      "Fikirtepe Mahallesi",
+      "Göztepe Mahallesi",
+      "Hasanpaşa Mahallesi",
+      "Koşuyolu Mahallesi",
+      "Kozyatağı Mahallesi",
+      "Merdivenköy Mahallesi",
+      "19 Mayıs Mahallesi",
+      "Osmanağa Mahallesi",
+      "Rasimpaşa Mahallesi",
+      "Sahrayıcedit Mahallesi",
+      "Suadiye Mahallesi",
+      "Zühtüpaşa Mahallesi"
+    ],
+    "Maltepe": [
+      "Altayçeşme Mahallesi",
+      "Altıntepe Mahallesi",
+      "Aydınevler Mahallesi",
+      "Bağlarbaşı Mahallesi",
+      "Başıbüyük Mahallesi",
+      "Büyükbakkalköy Mahallesi",
+      "Cevizli Mahallesi",
+      "Çınar Mahallesi",
+      "Esenkent Mahallesi",
+      "Feyzullah Mahallesi",
+      "Fındıklı Mahallesi",
+      "Girne Mahallesi",
+      "Gülensu Mahallesi",
+      "Gülsuyu Mahallesi",
+      "İdealtepe Mahallesi",
+      "Küçükyalı Merkez Mahallesi",
+      "Yalı Mahallesi",
+      "Zümrütevler Mahallesi"
+    ],
+    "Pendik": [
+      "Ahmet Yesevi Mahallesi",
+      "Bahçelievler Mahallesi",
+      "Batı Mahallesi",
+      "Çamçeşme Mahallesi",
+      "Çamlık Mahallesi",
+      "Çınardere Mahallesi",
+      "Doğu Mahallesi",
+      "Dumlupınar Mahallesi",
+      "Ertuğrulgazi Mahallesi",
+      "Esenler Mahallesi",
+      "Esenyalı Mahallesi",
+      "Fatih Mahallesi",
+      "Fevzi Çakmak Mahallesi",
+      "Güllübağlar Mahallesi",
+      "Güzelyalı Mahallesi",
+      "Harmandere Mahallesi",
+      "Kavakpınar Mahallesi",
+      "Kaynarca Mahallesi",
+      "Kurtköy Mahallesi",
+      "Orhangazi Mahallesi",
+      "Ortamahalle Mahallesi",
+      "Ramazanoğlu Mahallesi",
+      "Sanayi Mahallesi",
+      "Sapanbağları Mahallesi",
+      "Sülüntepe Mahallesi",
+      "Şeyhli Mahallesi",
+      "Velibaba Mahallesi",
+      "Yayalar Mahallesi",
+      "Yenimahalle Mahallesi",
+      "Yenişehir Mahallesi",
+      "Yeşilbağlar Mahallesi"
+    ]
+  }
+};
+
+export const getCities = () => Object.keys(locationsData);
+export const getDistricts = (city: string) => Object.keys(locationsData[city as keyof typeof locationsData] || {});
+export const getNeighborhoods = (city: string, district: string) => {
+  const cityData = locationsData[city as keyof typeof locationsData] as Record<string, string[]>;
+  return cityData ? (cityData[district] || []) : [];
+};

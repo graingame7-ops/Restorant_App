@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  phone     String    @unique
+  fullName  String
+  createdAt DateTime  @default(now())
+  orders    Order[]
+  addresses Address[]
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  total     Float
+  items     String   // We can store a JSON string of order items for simplicity
+  address   String?
+  status    String   @default("PENDING") // PENDING, PREPARING, ON_THE_WAY, DELIVERED
+  note      String?
+  courierId String?
+  courier   Staff?   @relation(fields: [courierId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Address {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  title        String
+  country      String   @default("Türkiye")
+  city         String   @default("İstanbul")
+  district     String
+  neighborhood String
+  street       String?
+  buildingNo   String?
+  floor        String?
+  apartmentNo  String?
+  fullAddress  String
+  createdAt    DateTime @default(now())
+}
+
+model Staff {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String
+  role      String   @default("COURIER") // ADMIN or COURIER
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  type      String    @default("RESTAURANT") // "RESTAURANT" or "BUTCHER"
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?
+  options     String?  // JSON string for garnishes, weights etc
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
