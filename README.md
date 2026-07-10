@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍽️ Antigravity Restoran & Kasap Platformu
+# 🍽️ Restoran & Kasap Platformu
 
 **Next.js 16**, **React 19**, **Tailwind CSS v4** ve **Prisma** ile geliştirilmiş; **Telegram Bot** entegrasyonuna sahip çift konseptli (Restoran + Kasap Reyonu) yeni nesil çevrimiçi sipariş, teslimat ve yönetim platformu.
 
@@ -90,8 +90,8 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları sıras
 
 ### 1. Projeyi Klonlayın
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/antigravityrestorant.git
-cd antigravityrestorant
+git clone https://github.com/mumintemel/Restorant_App.git
+cd Restorant_App
 ```
 
 ### 2. Bağımlılıkları Yükleyin
@@ -192,7 +192,7 @@ Veritabanı seed (`npm run seed`) işlemi sonrasında oluşturulan demo hesaplar
 ## 📁 Proje Klasör Yapısı
 
 ```bash
-antigravityrestorant/
+Restorant_App/
 ├── prisma/
 │   └── schema.prisma         # Veritabanı modelleri (User, Order, Product, Category, Staff, Address)
 ├── public/                   # Statik görseller ve varlıklar
